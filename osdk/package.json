@@ -1,0 +1,34 @@
+{
+  "name": "@itonami/rustate-state-machine-osdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18 <25"
+  },
+  "description": "Palantir Foundry OSDK & Kotoba OaC package for com-junkawasaki/rustate (RuState State Machine Ontology) under ADR-2608130100 and ADR-0093.",
+  "crossOntologyLinks": true,
+  "verificationState": "hypothesis",
+  "scripts": {
+    "compile": "maker -i ontology.mts -o ontology.json",
+    "build-sdk": "tsc --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck --declaration --outDir sdk/dist sdk/index.ts",
+    "generate-sdk": "node generate-sdk.mts --write && pnpm run build-sdk",
+    "verify-sdk": "pnpm run build-sdk && node generate-sdk.mts --check",
+    "validate": "pnpm run build-sdk && node cli.mts validate",
+    "inspect": "pnpm run build-sdk && node cli.mts inspect",
+    "typecheck": "pnpm run build-sdk && tsc --noEmit -p tsconfig.json",
+    "test": "pnpm run build-sdk && node --test osdk.test.mts",
+    "check": "pnpm run verify-sdk && pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@osdk/api": "2.96.0",
+    "@osdk/client": "2.96.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.96.0",
+    "@osdk/generator-converters.ontologyir": "2.96.0",
+    "@osdk/maker": "0.95.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

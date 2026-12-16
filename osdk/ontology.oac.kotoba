@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/rustate
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.rustatestatemachine.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/rustate")
+  (:iri-base "https://itonami.cloud/ns/rustate-state-machine#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :rustate-state-machine/StateMachineDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/machineName :rustate-state-machine/initialState :rustate-state-machine/isHierarchical])
+    (:invariant "Every StateMachineDefinition must have exactly one initial state, and all referenced states must exist as StateNode children.")
+    (:meaning "Enforces structural integrity of state machine definitions"))
+
+  (class :rustate-state-machine/StateNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/stateName :rustate-state-machine/depth :rustate-state-machine/isFinal :rustate-state-machine/isCompound])
+    (:invariant "A TransitionRule with a non-empty guardExpression must reference a valid predicate defined within the parent StateMachineDefinition.")
+    (:meaning "Validates guard expressions on transitions"))
+
+  (class :rustate-state-machine/TransitionRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/triggerEvent :rustate-state-machine/guardExpression :rustate-state-machine/priority :rustate-state-machine/lastModified])
+    (:invariant "An ActorInstance's currentState must always be a valid StateNode reachable from the initial state of its executedMachine.")
+    (:meaning "Manages actor lifecycle consistency"))
+
+  (class :rustate-state-machine/ActorInstance
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/actorId :rustate-state-machine/currentState :rustate-state-machine/spawnCount :rustate-state-machine/startedAt])
+    (:invariant "A StateNode with isCompound=true must have at least two child StateNodes with depth exactly one greater than its own.")
+    (:meaning "Enforces correct nesting of hierarchical states"))
+
+  (class :rustate-state-machine/EditorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/sessionName :rustate-state-machine/canvasZoom :rustate-state-machine/isDirty :rustate-state-machine/lastSavedAt])
+    (:invariant "An AgentBehavior with eventForwardingEnabled=true must have at least one spawned ActorInstance to forward events to.")
+    (:meaning "Ensures event forwarding configuration consistency"))
+
+  (class :rustate-state-machine/AgentBehavior
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rustate-state-machine/entityId)
+    (:required [:rustate-state-machine/entityId :rustate-state-machine/agentName :rustate-state-machine/eventForwardingEnabled :rustate-state-machine/contextShared :rustate-state-machine/deployedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An agent application built on RuState that defines autonomous behavior logic."))
+
+  (relation :rustate-state-machine/containsStateNode
+    (:from :rustate-state-machine/StateMachineDefinition)
+    (:to :rustate-state-machine/StateNode)
+    (:foreign-key :rustate-state-machine/entityId))
+
+  (relation :rustate-state-machine/definesTransition
+    (:from :rustate-state-machine/StateNode)
+    (:to :rustate-state-machine/TransitionRule)
+    (:foreign-key :rustate-state-machine/entityId))
+
+  (relation :rustate-state-machine/executesMachine
+    (:from :rustate-state-machine/ActorInstance)
+    (:to :rustate-state-machine/StateMachineDefinition)
+    (:foreign-key :rustate-state-machine/entityId))
+
+  (relation :rustate-state-machine/editsMachine
+    (:from :rustate-state-machine/EditorSession)
+    (:to :rustate-state-machine/StateMachineDefinition)
+    (:foreign-key :rustate-state-machine/entityId))
+
+  (relation :rustate-state-machine/hostsAgentBehavior
+    (:from :rustate-state-machine/ActorInstance)
+    (:to :rustate-state-machine/AgentBehavior)
+    (:foreign-key :rustate-state-machine/entityId))
+
+  (cross-relation :rustate-state-machine/rustateStateMachineToRepositoryAnchor
+    (:from :rustate-state-machine/StateMachineDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :rustate-state-machine/repositoryAnchorId))
+
+  (cross-relation :rustate-state-machine/rustateStateMachineToCanonicalParent
+    (:from :rustate-state-machine/StateMachineDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :rustate-state-machine/canonicalTargetId))
+
+  (action :rustate-state-machine/create-state-machine
+    (:target :rustate-state-machine/StateMachineDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new RuState state machine definition with initial state and configuration."))
+
+  (action :rustate-state-machine/add-state-node
+    (:target :rustate-state-machine/StateNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new state node to an existing state machine definition, optionally nested."))
+
+  (action :rustate-state-machine/define-transition
+    (:target :rustate-state-machine/TransitionRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a transition rule between two states with optional guard condition."))
+
+  (action :rustate-state-machine/spawn-actor
+    (:target :rustate-state-machine/ActorInstance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Spawn a new actor instance to execute a state machine definition."))
+
+  (action :rustate-state-machine/deploy-agent
+    (:target :rustate-state-machine/AgentBehavior)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploy an agent behavior configuration to a running RuState runtime."))
+
+)
