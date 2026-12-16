@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/rustate
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.rustatestatemachine.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/rustate")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "ISSUE.md")
+    (:md/role :doc)
+    (:md/bytes 486)
+    (:md/sha256 "63829f19cf99b570838061d59c852e99bd3c5e6fa6e077de6df509b151cbed86"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5964)
+    (:md/sha256 "0198d00cbfc89328bc52ee8babace8c82f4e82c4b2ba2c30e1d83b44e8bc9188"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "RuState Specification.md")
+    (:md/role :spec)
+    (:md/bytes 5531)
+    (:md/sha256 "c9619c2ce4a97d3f12e8a4999b4ace6ca12873874b124dbd174a9976ec6e301b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "apps/agent/README.md")
+    (:md/role :readme)
+    (:md/bytes 2949)
+    (:md/sha256 "c2cf10f8b46e8e2a1baeceb85dc234fd89362e35b651c8dce642e622b83b543f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "apps/editor/README.md")
+    (:md/role :readme)
+    (:md/bytes 589)
+    (:md/sha256 "745e960990496c89075a75bd07281662bb0dc43b0b7c0e3b92223c2cb5f767b5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "apps/rustate/README.md")
+    (:md/role :readme)
+    (:md/bytes 11357)
+    (:md/sha256 "3994c564e619f1c11ed74395c50e07b53861e895a94c9317854b41bd252fe715"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/xstate_v5_alignment_spec.md")
+    (:md/role :spec)
+    (:md/bytes 7757)
+    (:md/sha256 "dea0749b9a0408565b03301e674264e41aad62c890b9d4a8238a11d7b0949e2f"))
+
+)

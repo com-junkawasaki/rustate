@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-rustate-v1",
+  "ontologyApiName": "comJunkawasakiRustate",
+  "ontologySha256": "a4c0de11830205dcfc5ec701651d32cfb605d63de9e2745d1e198cfc99383d0f",
+  "ontologyMetadataSha256": "0f88d7b2f0e9697145cc9847dcf1b4baaaf475ab450a260015e605723a1eb74e",
+  "sdkTreeSha256": "2d284ba27b9071aea62f4c9852a51adc86ba7a93c2ea62a7f85fd2cf48bd44d5",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b558715b2acd0024f49314a11fc9f397575fe66ea4103553c20bd4fa9c558d1c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "49b7e81e07c4792ad8ba54007c4a2814d09577464ab6f93449009ac98230b60d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "99ca81115167f532482534860abe02b3e598a195c948eb131a25eaed86d5c7e2"
+    },
+    {
+      "path": "sdk/ontology/actions/addStateNode.ts",
+      "sha256": "fb890b9afac8c6ce047cd1c2502fb0f13187fde873d6845aab832ba5bc9d2090"
+    },
+    {
+      "path": "sdk/ontology/actions/createStateMachine.ts",
+      "sha256": "2d1dcb5809ad4dbe589bc00c27551d976991e63cef786a07955c4aabc0688bb1"
+    },
+    {
+      "path": "sdk/ontology/actions/defineTransition.ts",
+      "sha256": "7e4f58065f28e85bea672b42f34467c7171a8d0d0a5286381f5a132a7730c958"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAgent.ts",
+      "sha256": "da756a044846b17c1b1d0470289c31bb7638885fdf92720f5669951b0d3c7822"
+    },
+    {
+      "path": "sdk/ontology/actions/spawnActor.ts",
+      "sha256": "539036b4312e01b4e88d5919467619e7b4d3db60abcc72cc073465c2e690bfb3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9a89c7d23f09bfe5d6c376302aaf2444734202c9157e8b20c804d0db0e4b4de4"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorInstance.ts",
+      "sha256": "a2deb27ccb7b82dc615b83ef59859d16c7f274facb3ce4e14e597110fbc656d4"
+    },
+    {
+      "path": "sdk/ontology/objects/AgentBehavior.ts",
+      "sha256": "27d7ad5dc4358fc017900b8b98dfd09c553c61ffd91ccca8df8b29483067b385"
+    },
+    {
+      "path": "sdk/ontology/objects/EditorSession.ts",
+      "sha256": "ec2b9afe4f0e4479c8d6359b3fcadec0de1a6ff9a330b39145b2672962f2f1c8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "478c9e579bbb497b06cd635790c7889c945bb7f4d324767666d1de6ab71ad9f7"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "01e928c625dd1ec75ced74ec06a35819964586e03b58bca390718ad5c7094bb6"
+    },
+    {
+      "path": "sdk/ontology/objects/StateMachineDefinition.ts",
+      "sha256": "b1a4a646b0e39193e4d2f1b85095b67a11032dcacbf684a52f8bee0b1918cfc1"
+    },
+    {
+      "path": "sdk/ontology/objects/StateNode.ts",
+      "sha256": "947e5c0499e67dbd1619978c0a972dc9a8382991a03448d60be119f89f08fd29"
+    },
+    {
+      "path": "sdk/ontology/objects/TransitionRule.ts",
+      "sha256": "77a5a474dc57d6f0bfad3e430032a6c5a4c90c26bcec6e8cad31a9280cabf9fe"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
